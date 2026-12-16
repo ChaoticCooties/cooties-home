@@ -1,0 +1,438 @@
+---
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/literata/wght-italic.css';
+import '../styles/global.css';
+import Sprite from '../components/Sprite.astro';
+import { CREATURES, parseRle, stepCells, type Cell } from '../life/creatures.ts';
+
+// Set PUBLIC_BLOG_URL to point links at another copy of the blog.
+const BLOG = import.meta.env.PUBLIC_BLOG_URL ?? 'https://blog.cooties.io';
+const UMBRA = 'https://umbraproject.io';
+const GITHUB = 'https://github.com/chaoticcooties';
+const LINKEDIN = 'https://www.linkedin.com/in/joechegne';
+
+const title = 'Cooties | Chegne Eu Joe';
+const description = 'Chegne Eu Joe researches how things break: offensive security, language models, and AI safety.';
+
+const posts = [
+  {
+    slug: 'severity-aware-jailbreak-risk',
+    title: 'What an attack success rate leaves out',
+    summary: 'Measuring repeated jailbreak attempts and the severity of what comes back.',
+    date: 'October 2026',
+  },
+  {
+    slug: 'anatomy',
+    title: 'Anatomy of a Jailbreak',
+    summary: 'A meta-analysis of jailbreak tactics, why a frame has to fit the request, and the role of context in multi-turn attacks.',
+    date: 'October 2026',
+  },
+  {
+    slug: 'project-umbra',
+    title: 'Project Umbra: Retrospective on Supply Chain Tooling Research',
+    summary: 'Building an agentic vulnerability scanner, finding a real backdoor, and why this kind of work should be standard practice.',
+    date: 'April 2026',
+  },
+];
+
+const glider = CREATURES[0]!;
+const gliderFrames: Cell[][] = [parseRle(glider.rle).map(([x, y]) => [x, y] as const)];
+for (let i = 0; i < 4; i++) gliderFrames.push(stepCells(gliderFrames[i]!));
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href={Astro.site?.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Cooties@Blog" href={`${BLOG}/rss.xml`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site?.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/og-image.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chegne Eu Joe. I research how things break. Green pixel creatures drift across a black field." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+
+    <div class="stage" id="splash">
+      <header class="splash">
+        <div class="far" id="far">
+          <canvas id="field" role="img" aria-label="Pixel creatures drifting across a black field, drawn by a running Game of Life."></canvas>
+          <p class="tag" id="tag" aria-hidden="true"><span><b></b><small></small></span></p>
+        </div>
+        <canvas id="near" aria-hidden="true"></canvas>
+
+        <nav class="nav" id="nav" aria-label="Primary">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href={BLOG}>Blog</a></li>
+            <li><a href={UMBRA}>Umbra</a></li>
+            <li><a href={GITHUB} rel="me">GitHub</a></li>
+            <li><a href={LINKEDIN} rel="me">LinkedIn</a></li>
+          </ul>
+        </nav>
+
+        <div class="intro" id="intro">
+          <h1>Chegne Eu Joe</h1>
+          <p>I research how things break.</p>
+        </div>
+      </header>
+    </div>
+
+    <main>
+      <section class="about" id="about">
+        <h2>I apply an adversarial mindset to probing and attacking systems.</h2>
+        <div class="prose">
+          <p>
+            I'm an offensive security professional and an aspiring AI safety researcher. I write up my projects and experiments: what I learned, what worked, and what didn't.
+          </p>
+          <p>
+            Much of that work is on language models: how they behave under adversarial pressure, and where AI safety and AI security meet.
+          </p>
+          <p>
+            I also work on <a href={UMBRA}>Project Umbra</a>, an AI security experiment that publishes advisories for the vulnerabilities it finds. Its scanner flagged <a href={`${BLOG}/blog/project-umbra/`}>a real backdoor in a WordPress plugin</a>, with no prior knowledge of the campaign behind it.
+          </p>
+        </div>
+      </section>
+
+      <section class="writing" aria-labelledby="writing-title">
+        <h2 id="writing-title">Selected writing</h2>
+        <ol class="posts">
+          {posts.map((post) => (
+            <li>
+              <h3><a href={`${BLOG}/blog/${post.slug}/`}>{post.title}</a></h3>
+              <p>{post.summary}</p>
+              <p class="date">{post.date}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="all"><a href={BLOG}>Read all posts on the blog</a></p>
+      </section>
+
+      <section class="rules" aria-labelledby="rules-title">
+        <div>
+          <h2 id="rules-title">The creatures are real</h2>
+          <figure>
+            <div class="frames">
+              {gliderFrames.map((cells) => <Sprite cells={cells} scale={14} box={[5, 5]} />)}
+            </div>
+            <figcaption>A glider over four generations. It ends in the shape it started in, one cell down and one to the right.</figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <p>
+            They're patterns in Conway's Game of Life, and people have been finding them since 1970. Nobody animates them. A live cell with two or three live neighbors survives, a dead cell with exactly three comes alive, and every other cell is dead in the next generation.
+          </p>
+          <p>
+            Left alone, they drift past each other. To see what happens when they don't, <a href="#splash">go back to the field</a> and click to release one, or drag to scatter live cells. Debris that stops changing fades out.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; {new Date().getFullYear()} Chegne Eu Joe</p>
+    </footer>
+
+    <script>
+      import { View } from '../life/view.ts';
+
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const canvas = $<HTMLCanvasElement>('field');
+      const tag = $('tag');
+      const view = new View(canvas, $<HTMLCanvasElement>('near'));
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const stage = $('splash');
+      const splash = stage.querySelector<HTMLElement>('.splash')!;
+      const [far, near, nav, intro] = [$('far'), $('near'), $('nav'), $('intro')];
+
+      // How far each layer travels per pixel of scroll. The page behind them travels 1.
+      const FAR = 0.25;
+      const NEAR = 0.8;
+      const NAME = 1.6;
+      const FRONT = 1.9; // The gradient's leading edge. The name stays ahead of it.
+      const DEPTH = 0.7; // The gradient's height, as a share of the splash.
+      const END = (1 + DEPTH) / FRONT; // The share of the splash to scroll before it's gone.
+
+      let scroll = 0;
+      function place(to: number) {
+        const h = splash.clientHeight;
+        scroll = Math.min(to, h);
+        const up = (rate: number) => `translate3d(0, ${(-scroll * rate).toFixed(1)}px, 0)`;
+        far.style.transform = up(FAR);
+        near.style.transform = up(NEAR);
+        near.style.opacity = scroll ? String(Math.max(0, 0.5 - (scroll / h) * 2.2)) : '';
+        nav.style.transform = up(1);
+        intro.style.transform = up(NAME);
+        view.front = scroll ? h - scroll * (FRONT - FAR) : Infinity;
+        view.depth = h * DEPTH;
+        splash.toggleAttribute('data-moving', scroll > 0);
+        // Once the page shows through, it gets the pointer.
+        splash.toggleAttribute('data-through', scroll > h * 0.2);
+      }
+
+      function follow(dt: number) {
+        const gap = Math.min(scrollY, splash.clientHeight) - scroll;
+        view.energy = Math.min(1, view.energy * Math.exp(-dt * 3.5) + Math.abs(gap) / 1500);
+        // Ease toward the scroll position, so a mouse wheel doesn't step.
+        if (gap) place(Math.abs(gap) < 0.5 ? scroll + gap : scroll + gap * (1 - Math.exp(-dt * 14)));
+        // Rest once the splash is gone, after the last cells clear.
+        if (Math.min(scroll, scrollY) >= splash.clientHeight * END) view.setVisible(false);
+      }
+
+      let size = '';
+      function fit() {
+        const next = `${canvas.clientWidth}x${canvas.clientHeight}@${devicePixelRatio}`;
+        if (next === size) return;
+        size = next;
+        place(0);
+        view.resize([nav.querySelector('ul')!, intro].map((el) => el.getBoundingClientRect()));
+        if (!still) place(scrollY);
+        view.draw();
+      }
+
+      // Names the creature under the pointer, and follows it as it moves.
+      let pointer: [number, number] | null = null;
+      function label() {
+        const found = pointer && view.identify(...pointer);
+        tag.toggleAttribute('data-on', Boolean(found));
+        if (!found) return;
+        const [text, credit] = [tag.querySelector('b')!, tag.querySelector('small')!];
+        if (text.textContent !== found.name) [text.textContent, credit.textContent] = [found.name, found.credit];
+        tag.style.translate = `${Math.round(found.x)}px ${Math.round(Math.max(64, found.y))}px`;
+      }
+      view.onFrame = (dt) => {
+        follow(dt);
+        label();
+      };
+
+      // A click releases a creature. A mouse or pen drag scatters cells.
+      let last: [number, number] | null = null;
+      let dragged = false;
+      if (!still) {
+        canvas.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          last = [e.clientX, e.clientY];
+          dragged = false;
+          if (e.pointerType !== 'touch') canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener('pointerup', (e) => {
+          if (last && !dragged) view.release(e.clientX, e.clientY);
+          last = null;
+        });
+        canvas.addEventListener('pointercancel', () => (last = null));
+      }
+      canvas.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        pointer = [e.clientX, e.clientY];
+        if (still) label();
+        if (!last || Math.hypot(e.clientX - last[0], e.clientY - last[1]) < 10) return;
+        dragged = true;
+        view.scatter(last, [e.clientX, e.clientY]);
+        last = [e.clientX, e.clientY];
+      });
+      canvas.addEventListener('pointerleave', () => {
+        pointer = null;
+        label();
+      });
+
+      await document.fonts.ready;
+      // Reduced motion gets a still frame that scrolls like any other header.
+      stage.toggleAttribute('data-live', !still);
+      fit();
+      splash.toggleAttribute('data-ready', true);
+      new ResizeObserver(fit).observe(canvas);
+      if (!still) {
+        const wake = () => {
+          if (Math.min(scroll, scrollY) < splash.clientHeight * END) view.setVisible(true);
+        };
+        addEventListener('scroll', wake, { passive: true });
+        wake();
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  /*
+    While you scroll, the splash stays pinned and dissolves, and the page slides up
+    behind it. The page starts at the same height with or without the effect.
+  */
+  .stage { height: var(--splash); }
+  .stage[data-live] { height: calc(var(--splash) * 2); }
+  .stage[data-live] + main { margin-top: calc(var(--splash) * -1); }
+  .stage[data-live] .splash { position: sticky; top: 0; z-index: 1; }
+
+  .splash {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: var(--splash);
+    overflow: clip;
+    background: #000;
+    color: var(--lichen);
+  }
+
+  .splash[data-moving] { background: none; }
+  .splash[data-through], .splash[data-through] * { pointer-events: none; }
+
+  /* Both layers run past the splash, so they still cover it after they move up. */
+  .far, #near { position: absolute; top: 0; left: 0; width: 100%; }
+  .far { height: 125%; }
+  #near { height: 160%; filter: blur(14px); pointer-events: none; }
+
+  canvas {
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-out);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #field { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+  .splash[data-ready] #field { opacity: 1; }
+  .splash[data-ready] #near { opacity: 0.5; }
+  .splash[data-moving] canvas { transition: none; }
+
+  .nav, .intro { position: relative; pointer-events: none; }
+  .nav { padding: 0.9rem var(--inset) 0; font-size: 0.9375rem; }
+
+  .nav ul {
+    display: flex;
+    gap: 0.25rem;
+    width: fit-content;
+    margin: 0 -0.75rem 0 auto;
+    list-style: none;
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    color: var(--lichen);
+    text-decoration-color: transparent;
+    pointer-events: auto;
+  }
+
+  .nav a:hover { color: #FFF; text-decoration-color: var(--sage); }
+
+  .intro {
+    width: fit-content;
+    margin: 0 var(--inset) clamp(1.75rem, 5vh, 3.25rem);
+    /* Keeps the name readable when it passes over a creature. */
+    text-shadow: 0 1px 10px #000, 0 0 3px #000;
+  }
+
+  .intro h1 {
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 3.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .intro p { margin-top: 0.35rem; color: var(--sage); font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.45; }
+
+  /* The creature under the pointer, labeled like a survey note. */
+  .tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease-out);
+  }
+
+  .tag[data-on] { opacity: 1; }
+
+  .tag span {
+    display: block;
+    width: max-content;
+    transform: translate(-50%, calc(-100% - 0.6rem));
+    font: italic 400 1.0625rem/1.3 var(--font-note);
+    text-align: center;
+    text-shadow: 0 1px 6px #000, 0 0 2px #000;
+  }
+
+  .tag b { font-weight: 400; }
+  .tag small { display: block; color: var(--sage); font-size: 0.875rem; }
+
+  main > section { padding: clamp(4rem, 2.5rem + 5vw, 7rem) var(--inset) 0; }
+
+  .about, .rules {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .about h2 {
+    font-size: clamp(2.375rem, 1.6rem + 3.2vw, 3.875rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .prose { max-width: 40rem; }
+  .prose p + p { margin-top: 1.1em; }
+  .about .prose { padding-top: 0.5rem; font-size: 1.125rem; }
+
+  .writing h2, .rules h2 { font-size: clamp(1.625rem, 1.35rem + 1vw, 2rem); letter-spacing: -0.015em; line-height: 1.18; }
+
+  .posts { margin-top: 2rem; list-style: none; border-bottom: 1px solid var(--rule-strong); }
+
+  .posts li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) 8rem;
+    gap: 0.5rem clamp(1.5rem, 3vw, 3rem);
+    align-items: baseline;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .posts h3 { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem); line-height: 1.3; }
+  .posts h3 a { text-decoration: none; }
+  .posts h3 a::after { content: ''; position: absolute; inset: 0; }
+  .posts li:hover h3 a { color: var(--accent); }
+  .posts p { color: var(--ink-2); font-size: 1rem; line-height: 1.6; }
+  .posts .date { color: var(--ink-3); font-size: 0.875rem; text-align: right; }
+
+  .all { margin-top: 1.25rem; }
+  .all a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  figure { max-width: 30rem; margin-top: 2rem; }
+  .frames { display: flex; gap: 0.5rem; justify-content: space-between; color: var(--accent); }
+  .frames :global(svg) { flex: 0 1 70px; min-width: 0; height: auto; background: var(--panel); }
+  figcaption { margin-top: 0.75rem; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; }
+
+  .footer {
+    margin: clamp(4rem, 2.5rem + 5vw, 7rem) var(--inset) 0;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--rule-strong);
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 960px) {
+    .about, .rules { grid-template-columns: minmax(0, 1fr); }
+    .posts li { grid-template-columns: minmax(0, 1fr); }
+    .posts .date { text-align: left; }
+  }
+
+  @media (max-width: 640px) {
+    .nav ul { justify-content: space-between; gap: 0; width: auto; margin-inline: -0.5rem; }
+    .nav a { padding-inline: 0.5rem; }
+  }
+</style>

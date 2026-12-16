@@ -1,0 +1,17 @@
+{
+  "name": "cooties-home",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "astro": "^5.18.2"
+  }
+}

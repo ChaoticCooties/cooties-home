@@ -1,0 +1,100 @@
+/*
+  Cooties home. The splash is black; everything below it uses the blog's
+  Field Survey tokens, so both sites read as one.
+*/
+@font-face {
+  /*
+    Literata's line box is 1.485em tall, so in headings with tight line spacing, each
+    selected line covers the one before it. This box fits the letters instead.
+  */
+  font-family: 'Literata Display';
+  src: url('@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2') format('woff2-variations');
+  font-weight: 200 900;
+  font-display: swap;
+  ascent-override: 83%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --bg: #F1F4EC;
+  --panel: #E7ECE1;
+  --rule-strong: #B9C7B2;
+  --ink: #1C2B21;
+  --ink-2: #435347;
+  --ink-3: #56665A;
+  --accent: #36704D;
+  --lichen: #F1F4EC;
+  --sage: #98B4A0;
+
+  --font-display: 'Literata Display', 'Iowan Old Style', Georgia, serif;
+  --font-note: 'Literata Variable', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Geist Variable', system-ui, sans-serif;
+
+  /* Matches the blog's 76rem container, so the nav lands in the same place. */
+  --gutter: 2rem;
+  --splash: max(100svh, 26rem);
+  --inset: max(var(--gutter), calc((100vw - 76rem) / 2));
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .17 0 0 0 0 .13 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 1.25rem; }
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--grain), var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.7 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 24;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
+}
+
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+::selection { background: #DCE8D9; color: var(--ink); }
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: -4rem;
+  left: var(--inset);
+  padding: 0.5rem 1rem;
+  background: var(--lichen);
+  color: var(--ink);
+}
+
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
