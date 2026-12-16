@@ -15,7 +15,7 @@ Links point at `https://blog.cooties.io`. To use another copy of the blog, set
 `PUBLIC_BLOG_URL`:
 
 ```sh
-PUBLIC_BLOG_URL=https://cooties.io npm run dev
+PUBLIC_BLOG_URL=http://localhost:4321 npm run dev
 ```
 
 To check the creatures and the field, run `npm test`. To build the site into
@@ -36,12 +36,13 @@ To check the creatures and the field, run `npm test`. To build the site into
   at its own speed. Visitors who prefer reduced motion get a still frame that
   scrolls normally. The file also holds the page text and the list of selected
   posts.
+- `src/pages/404.astro` is the page for addresses that don't exist.
 
 ## Deploy the site
 
 A push to `main` publishes the site to GitHub Pages through
 `.github/workflows/deploy.yml`. In the repository settings, set the custom
-domain to `cooties.io`. The blog has to release that domain first.
+domain to `cooties.io`.
 
 ## Credits
 

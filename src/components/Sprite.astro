@@ -6,7 +6,7 @@ interface Props {
   cells: readonly Cell[];
   scale?: number;
   color?: string;
-  /** Fixed grid size, for frames that need to line up. */
+  /** Fixed grid size, for frames that need to line up. Draws the dead cells too. */
   box?: readonly [width: number, height: number];
 }
 
@@ -15,7 +15,8 @@ const x0 = box ? 0 : Math.min(...cells.map((c) => c[0]));
 const y0 = box ? 0 : Math.min(...cells.map((c) => c[1]));
 const w = box?.[0] ?? Math.max(...cells.map((c) => c[0])) - x0 + 1;
 const h = box?.[1] ?? Math.max(...cells.map((c) => c[1])) - y0 + 1;
-const d = cells.map(([x, y]) => `M${x - x0} ${y - y0}h.86v.86h-.86z`).join('');
+const squares = (list: readonly Cell[]) => list.map(([x, y]) => `M${x - x0} ${y - y0}h.86v.86h-.86z`).join('');
+const grid: Cell[] = box ? Array.from({ length: w * h }, (_, i) => [i % w, Math.floor(i / w)] as const) : [];
 ---
 
-<svg width={w * scale} height={h * scale} viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><path d={d} fill={color} /></svg>
+<svg width={w * scale} height={h * scale} viewBox={`0 0 ${w - 0.14} ${h - 0.14}`} aria-hidden="true">{box && <path d={squares(grid)} fill={color} opacity="0.13" />}<path d={squares(cells)} fill={color} /></svg>

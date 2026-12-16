@@ -18,7 +18,6 @@
 
 :root {
   --bg: #F1F4EC;
-  --panel: #E7ECE1;
   --rule-strong: #B9C7B2;
   --ink: #1C2B21;
   --ink-2: #435347;
@@ -47,8 +46,12 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #8FAE8C var(--bg);
   -webkit-text-size-adjust: 100%;
 }
+
+/* The scrollbar stays dark until the page shows through the splash. */
+html:has(.splash:not([data-through])) { scrollbar-color: #36704D #000; }
 
 body {
   background: var(--grain), var(--bg);

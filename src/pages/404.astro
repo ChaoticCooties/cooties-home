@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/geist/wght.css';
+import '../styles/global.css';
+import Sprite from '../components/Sprite.astro';
+import { CREATURES, parseRle } from '../life/creatures.ts';
+
+const BLOG = import.meta.env.PUBLIC_BLOG_URL ?? 'https://blog.cooties.io';
+const crab = CREATURES.find((c) => c.id === 'crab')!;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Cooties</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main>
+      <Sprite cells={parseRle(crab.rle)} scale={14} />
+      <div>
+        <h1>Nothing lives here</h1>
+        <p>This page doesn't exist. <a href="/">Go to the home page</a>, or <a href={BLOG}>read the blog</a>.</p>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  /* A cold creature on the same black field as the home page. */
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100svh;
+    padding: clamp(4rem, 14vh, 9rem) var(--inset) clamp(1.75rem, 5vh, 3.25rem);
+    background: #000;
+    color: var(--lichen);
+  }
+
+  main > :global(svg) { align-self: center; max-width: 100%; height: auto; color: #28543A; }
+
+  h1 { font-size: clamp(2rem, 1.5rem + 1.8vw, 3.25rem); letter-spacing: -0.03em; line-height: 1.08; }
+  p { margin-top: 0.35rem; color: var(--sage); }
+  a { color: var(--lichen); }
+  a:hover { color: #FFF; }
+</style>
+
+<style is:global>
+  html:has(main > svg) { background: #000; scrollbar-color: #36704D #000; }
+</style>
