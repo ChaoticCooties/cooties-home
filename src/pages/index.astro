@@ -4,8 +4,6 @@ import '@fontsource-variable/literata/wght-italic.css';
 import '../styles/global.css';
 import textFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import displayFont from '@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url';
-import Sprite from '../components/Sprite.astro';
-import { CREATURES, parseRle, stepCells, type Cell } from '../life/creatures.ts';
 
 // Set PUBLIC_BLOG_URL to point links at another copy of the blog.
 const BLOG = import.meta.env.PUBLIC_BLOG_URL ?? 'https://blog.cooties.io';
@@ -36,10 +34,6 @@ const posts = [
     date: 'April 2026',
   },
 ];
-
-const glider = CREATURES[0]!;
-const gliderFrames: Cell[][] = [parseRle(glider.rle).map(([x, y]) => [x, y] as const)];
-for (let i = 0; i < 4; i++) gliderFrames.push(stepCells(gliderFrames[i]!));
 ---
 
 <!DOCTYPE html>
@@ -106,6 +100,12 @@ for (let i = 0; i < 4; i++) gliderFrames.push(stepCells(gliderFrames[i]!));
           <p>
             I also work on <a href={UMBRA}>Project Umbra</a>, an AI security experiment that publishes advisories for the vulnerabilities it finds. Its scanner flagged <a href={`${BLOG}/blog/project-umbra/`}>a real backdoor in a WordPress plugin</a>, with no prior knowledge of the campaign behind it.
           </p>
+          <p>
+            Understanding a concept deeply matters as much to me as testing it in a real system. I study the ideas behind a technology, then examine how it behaves when it's built, stressed, or applied in context.
+          </p>
+          <p>
+            To discuss these projects, AI security, or a possible collaboration, <a href={GITHUB} rel="me">reach out on GitHub</a>.
+          </p>
         </div>
       </section>
 
@@ -123,28 +123,6 @@ for (let i = 0; i < 4; i++) gliderFrames.push(stepCells(gliderFrames[i]!));
           ))}
         </ol>
         <p class="all"><a href={BLOG}>Read all posts on the blog</a></p>
-      </section>
-
-      <section class="rules" aria-labelledby="rules-title">
-        <div>
-          <h2 id="rules-title">The creatures are real</h2>
-          <figure>
-            <div class="frames">
-              {gliderFrames.map((cells) => <Sprite cells={cells} scale={14} box={[5, 5]} />)}
-            </div>
-            <figcaption>A glider over four generations. It ends in the shape it started in, one cell down and one to the right.</figcaption>
-          </figure>
-        </div>
-        <div class="prose">
-          <p>
-            They're patterns in Conway's Game of Life, and people have been finding them since 1970. Nobody animates them. A live cell with two or three live neighbors survives, a dead cell with exactly three comes alive, and every other cell is dead in the next generation.
-          </p>
-          <p>
-            Left alone, they drift past each other.
-            <span class="moving">To see what happens when they don't, <a href="#splash">go back to the field</a> and <span class="mouse">click to release one, or drag to scatter live cells</span><span class="touch">tap to release one</span>. Debris that stops changing fades out.</span>
-            <span class="still">Your device asks for reduced motion, so the field on this page is a still frame.</span>
-          </p>
-        </div>
       </section>
     </main>
 
@@ -384,8 +362,8 @@ for (let i = 0; i < 4; i++) gliderFrames.push(stepCells(gliderFrames[i]!));
 
   main > section { padding: clamp(4rem, 2.5rem + 5vw, 7rem) var(--inset) 0; }
 
-  /* Every section shares these two columns. */
-  .about, .rules, .posts li {
+  /* Both sections share these two columns. */
+  .about, .posts li {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
     gap: 2rem clamp(2rem, 6vw, 6rem);
@@ -402,7 +380,7 @@ for (let i = 0; i < 4; i++) gliderFrames.push(stepCells(gliderFrames[i]!));
   .prose p + p { margin-top: 1.1em; }
   .about .prose { padding-top: 0.5rem; font-size: 1.125rem; }
 
-  .writing h2, .rules h2 { font-size: clamp(1.625rem, 1.35rem + 1vw, 2rem); letter-spacing: -0.015em; line-height: 1.18; }
+  .writing h2 { font-size: clamp(1.625rem, 1.35rem + 1vw, 2rem); letter-spacing: -0.015em; line-height: 1.18; }
 
   .posts { margin-top: 2rem; list-style: none; border-bottom: 1px solid var(--rule-strong); }
 
@@ -425,24 +403,6 @@ for (let i = 0; i < 4; i++) gliderFrames.push(stepCells(gliderFrames[i]!));
   .all { margin-top: 1.25rem; }
   .all a { display: inline-flex; align-items: center; min-height: 44px; }
 
-  figure { max-width: 30rem; margin-top: 2rem; }
-  .frames { display: flex; gap: 1rem; justify-content: space-between; color: var(--accent); }
-  .frames :global(svg) { flex: 0 1 70px; min-width: 0; height: auto; }
-  figcaption { margin-top: 0.75rem; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; }
-
-  /* The instructions match what the visitor's device can do. */
-  .touch, .still { display: none; }
-
-  @media (hover: none) {
-    .mouse { display: none; }
-    .touch { display: inline; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .moving { display: none; }
-    .still { display: inline; }
-  }
-
   .footer {
     margin: clamp(4rem, 2.5rem + 5vw, 7rem) var(--inset) 0;
     padding-block: 1.5rem 2rem;
@@ -452,7 +412,7 @@ for (let i = 0; i < 4; i++) gliderFrames.push(stepCells(gliderFrames[i]!));
   }
 
   @media (max-width: 960px) {
-    .about, .rules, .posts li, .posts li div { grid-template-columns: minmax(0, 1fr); }
+    .about, .posts li, .posts li div { grid-template-columns: minmax(0, 1fr); }
   }
 
   @media (max-width: 640px) {
